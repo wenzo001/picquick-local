@@ -1,0 +1,28 @@
+<main class="panel wrap admin">
+<h1>密钥管理</h1>
+<form id="login">
+<p class="sub">输入管理密码，解锁本机签发功能。</p>
+<label for="password">管理密码</label><input type="password" id="password" required autocomplete="current-password">
+<p role="alert" class="warning" id="wrong"></p>
+<button class="primary wide" id="loginBtn">解锁</button>
+</form>
+<form hidden id="create">
+<p class="sub">从生成时开始计时，请确认收款后再生成。</p>
+<label for="base">买家网址 <small>仅发离线文件时可留空</small></label>
+<input id="base" type="url" placeholder="https://你的域名/" autocomplete="off">
+<label for="number">使用时长</label>
+<div class="size"><input id="number" type="number" min="1" step="1" value="1" inputmode="numeric" required><select aria-label="时间单位" id="unit"><option value="d">天</option><option value="h">小时</option></select></div>
+<div class="choices"><button type="button" data-h="1">1 小时</button><button type="button" data-h="2">2 小时</button><button type="button" data-h="3">3 小时</button><button type="button" data-d="1">1 天</button><button type="button" data-d="2">2 天</button><button type="button" data-d="3">3 天</button><button type="button" data-d="5">5 天</button></div>
+<p id="problem" role="alert" class="warning"></p>
+<button id="make" class="primary wide">生成密钥</button>
+<section id="result" hidden>
+<hr>
+<strong id="deadline"></strong>
+<label for="message">发货消息</label><textarea readonly id="message" rows="5"></textarea>
+<button type="button" class="primary wide" id="copy">复制发货消息</button>
+<div class="choices"><button type="button" id="copyCode">只复制密钥</button><button type="button" id="offline">下载买家离线版</button></div>
+<input id="token" readonly aria-label="当前密钥" style="margin-top:12px">
+<p class="sub">请把消息保留在订单里，后台不保存历史密钥。离线版已含本次密钥，建议用电脑浏览器打开。</p>
+</section>
+</form>
+</main>

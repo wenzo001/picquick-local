@@ -1,0 +1,63 @@
+<main class="wrap" id="gate" data-access="">
+<section class="gate-card">
+<div class="poster"><!--art--></div>
+<form id="unlock">
+<h1>解锁图片工作台</h1>
+<p class="sub">粘贴收到的密钥，即可开始处理图片。</p>
+<div class="between field-heading"><label for="code">访问密钥</label><button type="button" class="link" id="getKey">如何获取？</button></div>
+<div class="keybox"><svg class="icon"><use href="#key"/></svg><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请粘贴访问密钥" id="code" maxlength="4096"><button type="button" id="paste" class="link">粘贴</button></div>
+<div role="alert" class="warning" id="notice"></div>
+<button class="primary wide" id="enter"><svg class="icon"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8-1M12 14v3"/></svg>进入工作台</button>
+<div class="safe"><svg class="icon"><use href="#shield"/></svg>本地处理，图片不会上传</div>
+</form>
+</section>
+<section class="features" aria-label="工作台功能">
+<div><svg class="icon"><path d="M3 3l6 6m-6 0h6V3m12 0-6 6m0-6v6h6M3 21l6-6m-6 0h6v6m12 0-6-6m0 6v-6h6"/></svg>批量压缩</div>
+<div><svg class="icon"><path d="M6 2v14q0 2 2 2h14M2 6h14q2 0 2 2v14"/><path d="M10 14 21 3" stroke-dasharray="2 3"/></svg>裁切改尺寸</div>
+<div><svg class="icon"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg>格式转换</div>
+<div><svg class="icon"><path d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5Zm0 0 9 4.5 9-4.5M12 11v11M7.5 4.25l9 4.5v4"/></svg>打包下载</div>
+</section>
+</main>
+<main class="wrap workspace" hidden id="desk">
+<div class="between deskbar"><h1>图片工作台</h1><div class="timer"><svg class="icon"><use href="#clock"/></svg><span id="left"></span></div></div>
+<div class="toolgrid">
+<section class="panel files">
+<div class="between"><h2>我的图片 <small id="count"></small></h2><button class="muted" id="clear" hidden>清空</button></div>
+<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden id="files">
+<button class="drop" id="drop">
+<svg viewBox="0 0 84 74" width="80" aria-hidden="true"><rect fill="#c2d5ff" x="8" y="11" width="59" height="50" rx="10" transform="rotate(-12 38 36)"/><rect x="15" y="13" width="60" height="50" rx="10" fill="#4774ff"/><circle cx="58" cy="27" r="5" fill="#ffe281"/><path d="m21 52 15-21 13 17 7-7 12 14H23Z" fill="white"/><circle cx="67" cy="55" r="14" fill="white" stroke="#4774ff" stroke-width="3"/><path d="M60 55h14m-7-7v14" stroke="#4774ff" stroke-width="3" stroke-linecap="round"/></svg>
+<strong id="addText">选择图片</strong><span class="desktop">或拖拽、粘贴图片到这里</span><small>JPG、PNG、WebP · 每次最多 50 张</small>
+</button>
+<p id="fileTip" class="warning" role="alert"></p>
+<div id="list"></div>
+<div class="safe"><svg class="icon"><use href="#shield"/></svg>图片仅在本机处理，关闭页面后清空</div>
+</section>
+<section class="panel settings">
+<h2>处理设置</h2>
+<fieldset id="options">
+<label for="format">输出格式</label>
+<select id="format"><option value="jpeg">JPG · 适合照片</option><option value="png">PNG · 无损，支持透明</option><option value="webp">WebP · 体积小，支持透明</option><option value="keep">保持原格式</option></select>
+<div id="qualityBox"><div class="between"><label for="quality">图片质量</label><output id="percent" for="quality">82%</output></div><input type="range" min="10" max="100" value="82" id="quality"><small>质量越低，通常文件越小</small></div>
+<label for="mode">图片尺寸</label>
+<select id="mode"><option value="original">保持原尺寸</option><option value="width">指定宽度，等比缩放</option><option value="crop">居中裁切，填满画面</option><option value="pad">完整显示，四周留白</option></select>
+<div class="size" id="size" hidden><label>宽度 (px)<input id="w" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label><label id="height">高度 (px)<input id="h" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label></div>
+<label for="prefix">批量重命名 <small>选填</small></label><input id="prefix" maxlength="60" placeholder="输入前缀，留空保留原名">
+<small id="example" hidden></small>
+</fieldset>
+<p role="status" id="state"></p>
+<button class="primary wide" id="process" disabled>开始处理</button>
+<button class="primary wide" id="saveAll" hidden>打包下载</button>
+</section>
+</div>
+<div class="between bottom"><span id="until"></span><button id="exit" class="muted">退出工作台</button></div>
+</main>
+<dialog id="help">
+<div class="between"><h2>使用帮助</h2><button class="close" aria-label="关闭" id="closeHelp"><svg class="icon"><use href="#close"/></svg></button></div>
+<h3>怎么获取访问密钥？</h3><p>购买后在订单聊天里向卖家领取。直接打开收到的专属链接，或复制整段发货消息，粘贴到首页即可。</p>
+<h3>有效期怎么算？</h3><p>从卖家生成密钥时开始计时，1 天为 24 小时。有效期内可以重复使用。请在倒计时结束前保存结果。</p>
+<h3>怎么处理和保存图片？</h3><p>选好图片，调整格式和尺寸，点击「开始处理」。点缩略图可预览，点「保存」下载单张。手机可在预览里长按图片保存。多张图片可下载 ZIP，解压后使用。</p>
+<h3>照片会上传吗？</h3><p>图片处理无需联网。刷新或退出后会清空图片和结果，原图不变。请用系统浏览器打开，超大照片建议缩小尺寸或分批处理。</p>
+</dialog>
+<dialog id="preview"><div class="between"><h2 id="previewTitle">预览</h2><button class="close" id="closePreview" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><img alt="图片预览" id="big"><p id="info"></p><button id="saveOne" class="wide primary">保存图片</button></dialog>
+<template id="helpButton"><button class="helpBtn"><svg class="icon"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.7 2.7 0 1 1 4 2.3c-1 .6-1.3 1-1.3 2M12 16.7v.1"/></svg>使用帮助</button></template>
+<template id="row"><div class="row"><button class="thumb" aria-label="预览图片"><img alt=""></button><div class="file"><b></b><small></small></div><button class="link save" hidden>保存</button><button class="close remove" aria-label="移除图片"><svg class="icon"><use href="#close"/></svg></button></div></template>
