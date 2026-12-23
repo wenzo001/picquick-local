@@ -31,6 +31,7 @@ try{
     await admin.click('#make')
     await admin.waitForSelector('#message')
     const msg=await admin.inputValue('#message')
+    if(process.env.BUYER_URL)assert(msg.includes(process.env.BUYER_URL+'#k='))
     assert(msg.includes('2 小时'))
     const out=admin.waitForEvent('download')
     await admin.click('#offline')

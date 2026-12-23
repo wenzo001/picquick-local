@@ -19,7 +19,8 @@ $('login').onsubmit=async e=>{
     lock.onclick=()=>location.reload()
     $('nav').append(lock)
     if(location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1') $('base').value=new URL('./',location.href).href
-    try { $('base').value=localStorage.getItem('picquick-base')||$('base').value } catch {}
+    if(BUYER_URL)$('base').value=BUYER_URL
+    else try { $('base').value=localStorage.getItem('picquick-base')||$('base').value } catch {}
   } catch { $('wrong').textContent='密码不正确，请重新输入。' }
   finally { $('password').value=''; $('loginBtn').disabled=false }
 }

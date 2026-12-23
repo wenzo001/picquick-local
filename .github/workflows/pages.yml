@@ -31,6 +31,7 @@ jobs:
       - run: npm run build
         env:
           PICQUICK_CONFIG: ${{ secrets.PICQUICK_CONFIG }}
+          BUYER_URL: ${{ vars.BUYER_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
