@@ -18,9 +18,11 @@ $('login').onsubmit=async e=>{
     lock.textContent='锁定后台'
     lock.onclick=()=>location.reload()
     $('nav').append(lock)
-    if(location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1') $('base').value=new URL('./',location.href).href
-    if(BUYER_URL)$('base').value=BUYER_URL
-    else try { $('base').value=localStorage.getItem('picquick-base')||$('base').value } catch {}
+    if(location.protocol==='https:' || location.protocol==='http:'){
+      $('base').value=new URL('./',location.href).href
+      $('base').readOnly=true
+      $('baseHint').textContent='自动使用当前站点'
+    }
   } catch { $('wrong').textContent='密码不正确，请重新输入。' }
   finally { $('password').value=''; $('loginBtn').disabled=false }
 }
@@ -42,7 +44,6 @@ $('create').onsubmit=async e=>{
       if((url.protocol!=='https:' && !['localhost','127.0.0.1'].includes(url.hostname)) || url.username || url.password || url.search || url.hash || url.pathname.endsWith(location.pathname.split('/').pop()))
         throw Error('请填写买家首页的 HTTPS 地址，不含参数、密钥或后台路径。')
     }
-    try {localStorage.setItem('picquick-base',base)} catch {}
     const n=Number($('number').value),unit=$('unit').value,now=Date.now()
     const token=await issue(signer,n,unit,now)
     const end=new Date(now+duration(n,unit)).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'})
