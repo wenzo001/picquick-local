@@ -17,6 +17,11 @@ try{
     const admin=await ctx.newPage()
     admin.setDefaultTimeout(6000)
     await admin.goto(new URL(route,base).href)
+    if(process.env.TEST_URL) {
+      const html=await admin.evaluate(()=>document.querySelector('script').textContent)
+      assert(read('dist/'+route).includes(html),'Verify admin script before unlocking')
+      await ctx.setOffline(true)
+    }
     await admin.fill('#password','wrong')
     await admin.click('#loginBtn')
     await admin.waitForSelector('#wrong:not(:empty)')
@@ -34,6 +39,7 @@ try{
     await offline.goto(pathToFileURL('private/check.html').href)
     await offline.waitForSelector('#desk',{timeout:5000})
     await offline.close()
+    await ctx.setOffline(false)
     const page=await ctx.newPage()
     page.setDefaultTimeout(7000)
     await page.goto(base)
@@ -60,6 +66,11 @@ try{
     await page.selectOption('#mode','crop')
     await page.fill('#w','480')
     await page.fill('#h','320')
+    if(mobile) {
+      await page.evaluate(()=>scrollTo(0,0))
+      const box=await page.locator('#process').boundingBox()
+      assert(box.y+box.height<=850)
+    }
     await page.click('#process')
     await page.waitForSelector('#saveAll')
     await page.screenshot({path:'screens/desk'+width+'.png',fullPage:true})

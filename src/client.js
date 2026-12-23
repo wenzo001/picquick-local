@@ -95,14 +95,15 @@ $('clear').onclick=clear
 function refresh(){
   const n=items.length, done=okItems().length
   $('drop').classList.toggle('compact',!!n)
+  $('actions').classList.toggle('pinned',!!n)
   $('addText').textContent=n?'＋ 继续添加':'选择图片'
   $('count').textContent=n?'('+n+')':''
   $('clear').hidden=!n
   $('process').disabled=!n||busy
-  $('process').hidden=!busy&&done>0&&done===n
+  $('process').hidden=!busy&&done>0
   $('saveAll').hidden=!done||busy
   $('saveAll').textContent=done===1?'保存图片':'打包下载 '+done+' 张图片'
-  if(!busy)$('process').textContent=done?'重新处理':'开始处理'
+  if(!busy)$('process').textContent=n?'开始处理 '+n+' 张图片':'开始处理'
 }
 function setBusy(value){
   busy=value
@@ -234,6 +235,7 @@ $('saveAll').onclick=async()=>{
   if(ready.length===1){download(ready[0].blob,ready[0].name);return}
   const job=epoch
   setBusy(true)
+  $('process').textContent='正在打包…'
   $('state').textContent='正在打包…'
   try{
     const entries=Object.create(null)

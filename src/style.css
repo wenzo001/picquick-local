@@ -114,7 +114,10 @@ h1{font-size:24px}
 .deskbar h1{font-size:21px}
 .timer{font-size:13px;padding:6px 10px}
 .timer svg{width:16px}
-.workspace{padding:22px 0 40px}
+.workspace{padding:22px 0 calc(94px + env(safe-area-inset-bottom))}
+#actions.pinned{position:fixed;bottom:0;left:0;right:0;z-index:2;background:white;border-top:1px solid var(--line);box-shadow:0 -4px 18px #1732690a;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#actions.pinned button{margin:0}
+.settings :is(input,select){scroll-margin-bottom:100px}
 .drop{min-height:170px;padding:12px;margin-top:10px;gap:4px}
 .drop svg{width:60px;height:54px}
 .desktop{display:none}
