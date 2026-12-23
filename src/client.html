@@ -3,7 +3,7 @@
 <div class="poster"><!--art--></div>
 <form id="unlock">
 <h1>批量改图，照片不上传</h1>
-<p class="sub">报名照压到指定 KB，证件加水印，商品图批量改尺寸。手机电脑都能用。</p>
+<p class="sub">报名照压到指定 KB，证件加水印。一次最多 50 张，手机电脑都能用。</p>
 <div class="between field-heading"><label for="code">访问密钥</label><button type="button" class="link" id="getKey">如何获取？</button></div>
 <div class="keybox"><svg class="icon"><use href="#key"/></svg><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请粘贴访问密钥" id="code" maxlength="4096"><button type="button" id="paste" class="link">粘贴</button></div>
 <div role="alert" class="warning" id="notice"></div>
@@ -20,7 +20,7 @@
 </main>
 <main class="wrap workspace" hidden id="desk">
 <div class="between deskbar"><h1>图片工作台</h1><div class="timer"><svg class="icon"><use href="#clock"/></svg><span id="left"></span></div></div>
-<div class="toolgrid">
+<p class="benefits">一次选 50 张，统一设置，逐张预览尺寸，打包带走。照片只在本机处理。</p><div class="toolgrid">
 <section class="panel files">
 <div class="between"><h2>我的图片 <small id="count"></small></h2><button class="muted" id="clear" hidden>清空</button></div>
 <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden id="files">
@@ -35,7 +35,7 @@
 <section class="panel settings">
 <h2>处理设置</h2>
 <fieldset id="options">
-<div class="choices" id="quick"><button data-p="small">压到 200 KB</button><button data-p="id">一寸照</button><button data-p="avatar">方形头像</button><button data-p="shop">商品主图</button><button data-p="mark">证件水印</button><button data-p="reset">重置</button></div>
+<div id="tabs" class="choices"><button data-group="0">热门</button><button data-group="1">报名证件</button><button data-group="2">社交配图</button><button data-group="3">批量处理</button></div><div class="choices" id="quick"><button data-groups="03" data-p="small">压到 200 KB</button><button data-groups="01" data-p="form">压到 100 KB</button><button data-groups="01" data-p="tiny">压到 50 KB</button><button data-groups="01" data-p="id">一寸照</button><button data-groups="1" data-p="two">二寸照</button><button data-groups="1" data-p="travel">通行证 390×567</button><button data-groups="1" data-p="visa">签证 413×531</button><button data-groups="02" data-p="avatar">方形头像</button><button data-groups="03" data-p="shop">商品主图</button><button data-groups="013" data-p="mark">证件水印</button><button data-groups="023" data-p="share">等宽 1080</button><button data-groups="2" data-p="blog">竖图 3:4</button><button data-groups="2" data-p="banner">横图 16:9</button><button data-groups="3" data-p="jpg">批量转 JPG</button><button data-groups="3" data-p="album">相册缩放＋编号</button><button data-groups="0" data-p="reset">重置</button></div>
 <small id="hint" role="status"></small>
 <label for="format">输出格式</label>
 <select id="format"><option value="jpeg">JPG · 适合照片</option><option value="png">PNG · 无损，支持透明</option><option value="webp">WebP · 体积小，支持透明</option><option value="keep">保持原格式</option></select>
@@ -43,7 +43,7 @@
 <div id="limitBox"><label for="limit">每张大小上限（KB）</label><input id="limit" type="number" inputmode="numeric" min="1" max="30000" placeholder="选填，例如 50、100、200"><small>固定尺寸，自动调整质量。无法达标时会提示。</small></div>
 <label for="mode">图片尺寸</label>
 <select id="mode"><option value="original">保持原尺寸</option><option value="width">指定宽度，等比缩放</option><option value="crop">居中裁切，填满画面</option><option value="pad">完整显示，四周留白</option></select>
-<div class="size" id="size" hidden><label>宽度 (px)<input id="w" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label><label id="height">高度 (px)<input id="h" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label></div>
+<div class="size" id="size" hidden><label>宽度 (px)<input id="w" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label><output id="autoHeight" hidden></output><label id="height">高度 (px)<input id="h" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label></div>
 <label for="angle">旋转与翻转</label>
 <select id="angle"><option value="0">保持方向</option><option value="90">向右旋转 90°</option><option value="-90">向左旋转 90°</option><option value="180">旋转 180°</option><option value="flip">左右镜像</option></select>
 <label for="mark">文字水印 <small>选填</small></label><input id="mark" maxlength="48" placeholder="例如：仅供租房核验使用" autocomplete="off">

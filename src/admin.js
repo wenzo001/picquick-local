@@ -47,7 +47,7 @@ $('create').onsubmit=async e=>{
     const end=new Date(now+duration(n,unit)).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'})
     $('deadline').textContent='到期时间（北京时间）'+end
     $('token').value=token
-    $('message').value='图片快工 · '+n+(unit==='h'?' 小时':' 天')+'使用权\n'+(base?'请用浏览器打开：'+base+'#k='+token+'\n链接打不开时，可将整段消息粘贴到买家首页 '+base:'访问密钥：'+token+'\n复制整段消息，粘贴到图片快工首页。')+'\n已开始计时，北京时间 '+end+' 到期。图片在本机处理，请及时保存结果。'
+    $('message').value='图片快工 · '+n+(unit==='h'?' 小时':' 天')+'使用权\n'+(base?'请用浏览器打开：\n'+base+'#k='+token+'\n备用密钥：'+token+'\n打不开时请复制整段消息粘贴到首页。':'访问密钥：'+token+'\n复制整段消息，粘贴到图片快工首页。')+'\n已开始计时，北京时间 '+end+' 到期。图片在本机处理，请及时保存结果。'
     $('result').hidden=false
     $('result').scrollIntoView({block:'nearest'})
   }catch(err){$('problem').textContent=err.message}
