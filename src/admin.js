@@ -47,7 +47,16 @@ $('create').onsubmit=async e=>{
     const end=new Date(now+duration(n,unit)).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'})
     $('deadline').textContent='到期时间（北京时间）'+end
     $('token').value=token
-    $('message').value='图片快工 · '+n+(unit==='h'?' 小时':' 天')+'使用权\n'+(base?'请用浏览器打开：\n'+base+'#k='+token+'\n备用密钥：'+token+'\n打不开时请复制整段消息粘贴到首页。':'访问密钥：'+token+'\n复制整段消息，粘贴到图片快工首页。')+'\n已开始计时，北京时间 '+end+' 到期。图片在本机处理，请及时保存结果。'
+    const link=base?base+'#k='+token:''
+    $('buyerLink').value=link
+    $('buyerLink').hidden=$('copyLink').hidden=!link
+    $('message').value=[
+      '图片快工 · '+n+(unit==='h'?' 小时':' 天'),
+      link?'请复制下方整行链接，粘贴到手机或电脑浏览器的地址栏打开。':'请复制下方密钥，粘贴到图片快工首页。',
+      link||token,
+      ...(link?['如未自动进入，请在首页粘贴下方备用密钥。',token]:[]),
+      '北京时间 '+end+' 到期。请在到期前下载处理结果。'
+    ].join('\n\n')
     $('result').hidden=false
     $('result').scrollIntoView({block:'nearest'})
   }catch(err){$('problem').textContent=err.message}
@@ -55,9 +64,14 @@ $('create').onsubmit=async e=>{
 }
 $('copy').onclick=()=>copy($('message'),$('copy'))
 $('copyCode').onclick=()=>copy($('token'),$('copyCode'))
+$('copyLink').onclick=()=>copy($('buyerLink'),$('copyLink'))
+$('copyForever').onclick=()=>{
+  $('foreverText').hidden=false
+  copy($('foreverText'),$('copyForever'))
+}
 $('offline').onclick=()=>{
-  const html=new TextDecoder().decode(decode(TEMPLATE)).replace('data-access=""','data-access="'+$('token').value+'"')
-  download(new Blob([html],{type:'text/html;charset=utf-8'}),'图片快工-'+$('token').value.split('.')[3]+'.html')
+  const html=decode(TEMPLATE)
+  download(new Blob([html],{type:'text/html;charset=utf-8'}),'图片快工-永久离线版.html')
 }
 addEventListener('pagehide',()=>{signer=null})
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})

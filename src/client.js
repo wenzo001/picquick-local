@@ -2,16 +2,25 @@ import {verify,decode,parseCode,geometry,filename} from './core.mjs'
 import {$,download} from './common.js'
 import {zipSync} from 'fflate'
 
-let end=0,timer,epoch=0,busy=false,items=[],current
-const session='pq-'+PUBLIC_KEY.slice(-14)
+let epoch=0,busy=false,items=[],current
+let active=()=>true
 const sizeText=n=> n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'
 const okItems=()=>items.filter(i=>i.blob)
 $('nav').append($('helpButton').content.cloneNode(true))
-$('nav').firstElementChild.onclick=$('getKey').onclick=()=>$('help').showModal()
+$('nav').firstElementChild.onclick=()=>$('help').showModal()
 $('closeHelp').onclick=()=>$('help').close()
 $('closePreview').onclick=()=>$('preview').close()
 $('preview').onclose=()=>{$('big').removeAttribute('src');current=null}
 $('saveOne').onclick=()=>{if(current && active())download(current.blob,current.name)}
+$('later').onclick=()=>$('finished').close()
+$('downloadNow').onclick=()=>{
+  $('finished').close()
+  $('saveAll').click()
+}
+if(!PERMANENT){
+let end=0,timer
+const session='pq-'+PUBLIC_KEY.slice(-14)
+$('getKey').onclick=()=>$('help').showModal()
 $('paste').onclick=async()=>{
   try{
     const str=await navigator.clipboard.readText()
@@ -50,7 +59,7 @@ async function unlock(input){
     try{sessionStorage.removeItem(session)}catch{}
   }finally{$('enter').disabled=false}
 }
-function active(){
+active=()=>{
   if(!end)return false
   let s=Math.ceil((end-Date.now())/1000)
   if(s<=0){lock('密钥已到期，请联系卖家获取新密钥。');return false}
@@ -60,6 +69,7 @@ function active(){
   return true
 }
 function lock(msg){
+  $('finished').close()
   end=0
   clearInterval(timer)
   try{sessionStorage.removeItem(session)}catch{}
@@ -99,6 +109,7 @@ function openLink(initial=false){
 }
 addEventListener('hashchange',()=>openLink())
 openLink(true)
+}
 
 function dispose(item){
   URL.revokeObjectURL(item.url)
@@ -314,7 +325,7 @@ async function render(item){
       blob=await encode(low)
       if(!blob||blob.size>kb*1024)throw Error('超过上限，请减小图片尺寸或提高 KB 上限')
       for(let j=0;j<7;j++){
-        if(!active())throw Error('已到期')
+        if(!PERMANENT&&!active())throw Error('已到期')
         const mid=(low+high)/2, candidate=await encode(mid)
         if(candidate&&candidate.size<=kb*1024){blob=candidate;low=mid}
         else high=mid
@@ -356,6 +367,11 @@ $('process').onclick=async()=>{
   const done=okItems().length
   $('state').textContent=done+' 张处理成功，合计 '+sizeText(total)+(done<items.length?'。请查看列表中的失败原因。':'。点击缩略图可预览。')
   setBusy(false)
+  if(done&&active()){
+    $('summary').textContent=done+' 张处理完成 · '+sizeText(total)+(done<items.length?'，另有 '+(items.length-done)+' 张失败':'')
+    $('downloadNow').textContent=done===1?'下载图片':'下载 ZIP（'+done+' 张）'
+    $('finished').showModal()
+  }
 }
 $('saveAll').onclick=async()=>{
   if(!active()||busy)return

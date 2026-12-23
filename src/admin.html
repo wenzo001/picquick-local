@@ -7,8 +7,15 @@
 <button class="primary wide" id="loginBtn">解锁</button>
 </form>
 <form hidden id="create">
+<h2>永久买断</h2>
+<p>单个 HTML 文件，无需密钥，永久可用。文件可以转发，请只交付给买断用户。</p>
+<button type="button" class="secondary wide" id="offline">下载永久版 HTML</button>
+<button type="button" class="link" id="copyForever">复制买断发货说明</button>
+<textarea hidden id="foreverText" readonly>图片快工 · 永久离线版
+请先下载并保存 HTML 附件，再用电脑上的 Chrome 或 Edge 打开。无需输入密钥，断网也能使用。请保留文件，下次直接双击打开。</textarea>
+<hr><h2>限时访问</h2>
 <p class="sub">从生成时开始计时，请确认收款后再生成。</p>
-<label for="base">买家网址 <small>仅发离线文件时可留空</small></label>
+<label for="base">买家网址 <small>仅发密钥时可留空</small></label>
 <input id="base" type="url" placeholder="https://你的域名/" autocomplete="off">
 <label for="number">使用时长</label>
 <div class="size"><input id="number" type="number" min="1" step="1" value="1" inputmode="numeric" required><select aria-label="时间单位" id="unit"><option value="d">天</option><option value="h">小时</option></select></div>
@@ -18,11 +25,11 @@
 <section id="result" hidden>
 <hr>
 <strong id="deadline"></strong>
-<label for="message">发货消息</label><textarea readonly id="message" rows="5"></textarea>
+<label for="message">发货消息</label><textarea readonly id="message" rows="9"></textarea>
 <button type="button" class="primary wide" id="copy">复制发货消息</button>
-<div class="choices"><button type="button" id="copyCode">只复制密钥</button><button type="button" id="offline">下载买家离线版</button></div>
-<input id="token" readonly aria-label="当前密钥" style="margin-top:12px">
-<p class="sub">请把消息保留在订单里，后台不保存历史密钥。离线版已含本次密钥，建议用电脑浏览器打开。</p>
+<div class="choices"><button type="button" id="copyCode">只复制密钥</button><button type="button" id="copyLink">只复制链接</button></div>
+<input id="buyerLink" readonly aria-label="买家链接" style="margin-top:12px"><input id="token" readonly aria-label="当前密钥" style="margin-top:12px">
+<p class="sub">请把消息保留在订单里，后台不保存历史密钥。</p>
 </section>
 </form>
 </main>

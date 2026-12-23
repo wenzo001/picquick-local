@@ -58,6 +58,13 @@
 </div>
 <div class="between bottom"><span id="until"></span><button id="exit" class="muted">退出工作台</button></div>
 </main>
+<dialog id="finished" aria-labelledby="summary">
+<h2 id="summary"></h2>
+<p style="margin-top:12px">下载后，在浏览器的「下载记录」或系统「下载」文件夹中查看。ZIP 文件请先解压。</p>
+<button class="primary wide" id="downloadNow">立即下载</button>
+<button class="muted wide" id="later">稍后下载，返回工作台</button>
+<small>关闭弹窗后仍可下载，请在刷新或离开前保存。</small>
+</dialog>
 <dialog id="help">
 <div class="between"><h2>使用帮助</h2><button class="close" aria-label="关闭" id="closeHelp"><svg class="icon"><use href="#close"/></svg></button></div>
 <h3>怎么获取访问密钥？</h3><p>购买后在订单聊天里向卖家领取。直接打开收到的专属链接，或复制整段发货消息，粘贴到首页即可。</p>
