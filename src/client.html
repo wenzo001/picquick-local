@@ -2,8 +2,8 @@
 <section class="gate-card">
 <div class="poster"><!--art--></div>
 <form id="unlock">
-<h1>解锁图片工作台</h1>
-<p class="sub">粘贴收到的密钥，即可开始处理图片。</p>
+<h1>批量改图，照片不上传</h1>
+<p class="sub">报名照压到指定 KB，证件加水印，商品图批量改尺寸。手机电脑都能用。</p>
 <div class="between field-heading"><label for="code">访问密钥</label><button type="button" class="link" id="getKey">如何获取？</button></div>
 <div class="keybox"><svg class="icon"><use href="#key"/></svg><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请粘贴访问密钥" id="code" maxlength="4096"><button type="button" id="paste" class="link">粘贴</button></div>
 <div role="alert" class="warning" id="notice"></div>
@@ -35,12 +35,19 @@
 <section class="panel settings">
 <h2>处理设置</h2>
 <fieldset id="options">
+<div class="choices" id="quick"><button data-p="small">压到 200 KB</button><button data-p="id">一寸照</button><button data-p="avatar">方形头像</button><button data-p="shop">商品主图</button><button data-p="mark">证件水印</button><button data-p="reset">重置</button></div>
+<small id="hint" role="status"></small>
 <label for="format">输出格式</label>
 <select id="format"><option value="jpeg">JPG · 适合照片</option><option value="png">PNG · 无损，支持透明</option><option value="webp">WebP · 体积小，支持透明</option><option value="keep">保持原格式</option></select>
 <div id="qualityBox"><div class="between"><label for="quality">图片质量</label><output id="percent" for="quality">82%</output></div><input type="range" min="10" max="100" value="82" id="quality"><small>质量越低，通常文件越小</small></div>
+<div id="limitBox"><label for="limit">每张大小上限（KB）</label><input id="limit" type="number" inputmode="numeric" min="1" max="30000" placeholder="选填，例如 50、100、200"><small>固定尺寸，自动调整质量。无法达标时会提示。</small></div>
 <label for="mode">图片尺寸</label>
 <select id="mode"><option value="original">保持原尺寸</option><option value="width">指定宽度，等比缩放</option><option value="crop">居中裁切，填满画面</option><option value="pad">完整显示，四周留白</option></select>
 <div class="size" id="size" hidden><label>宽度 (px)<input id="w" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label><label id="height">高度 (px)<input id="h" type="number" min="1" max="8192" value="1080" inputmode="numeric"></label></div>
+<label for="angle">旋转与翻转</label>
+<select id="angle"><option value="0">保持方向</option><option value="90">向右旋转 90°</option><option value="-90">向左旋转 90°</option><option value="180">旋转 180°</option><option value="flip">左右镜像</option></select>
+<label for="mark">文字水印 <small>选填</small></label><input id="mark" maxlength="48" placeholder="例如：仅供租房核验使用" autocomplete="off">
+<select id="position" hidden aria-label="水印位置" style="margin-top:8px"><option value="tile">全图斜向平铺</option><option value="corner">右下角署名</option></select>
 <label for="prefix">批量重命名 <small>选填</small></label><input id="prefix" maxlength="60" placeholder="输入前缀，留空保留原名">
 <small id="example" hidden></small>
 </fieldset>

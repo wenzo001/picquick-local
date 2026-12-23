@@ -125,8 +125,28 @@ function resetResults(){
   $('state').textContent=''
   refresh()
 }
+const presets={
+  small:['original',1080,1080,'200','','可改为 20、50、100 KB 等上限。'],
+  id:['crop',295,413,'','', '居中裁切至 295 × 413 像素，请核对报名要求和人脸位置。'],
+  avatar:['crop',640,640,'','','居中裁切为 640 × 640 像素。'],
+  shop:['pad',800,800,'','','完整保留商品，补白至 800 × 800 像素。'],
+  mark:['original',1080,1080,'','仅供本次核验使用','请按实际用途修改水印，保存前预览。'],
+  reset:['original',1080,1080,'','','已恢复默认设置。']
+}
+$('quick').onclick=e=>{
+  const preset=presets[e.target.dataset.p]
+  if(!preset)return
+  const [mode,w,h,limit,mark,hint]=preset
+  for(const [k,v] of Object.entries({mode,w,h,limit,mark,angle:0,position:'tile',format:'jpeg',quality:82,prefix:''}))$(k).value=v
+  $('options').oninput()
+  $('hint').textContent=hint
+}
 $('options').oninput=()=>{
-  $('qualityBox').hidden=$('format').value==='png'
+  $('hint').textContent=''
+  $('position').hidden=!$('mark').value.trim()
+  $('limitBox').hidden=!['jpeg','webp'].includes($('format').value)
+  if($('limitBox').hidden)$('limit').value=''
+  $('qualityBox').hidden=$('format').value==='png'||!!$('limit').value
   $('percent').textContent=$('quality').value+'%'
   $('size').hidden=$('mode').value==='original'
   $('height').hidden=$('mode').value==='width'
@@ -180,7 +200,8 @@ async function render(item){
   img.src=item.url
   try{await img.decode()}catch{throw Error('无法读取，请换一张图片')}
   const mode=$('mode').value
-  const [w,h,x,y,dw,dh]=geometry(img.naturalWidth,img.naturalHeight,+$('w').value,+$('h').value,mode)
+  const angle=$('angle').value, swap=Math.abs(+angle)===90
+  const [w,h,x,y,dw,dh]=geometry(swap?img.naturalHeight:img.naturalWidth,swap?img.naturalWidth:img.naturalHeight,+$('w').value,+$('h').value,mode)
   const format=$('format').value
   const type=format==='keep'?item.file.type:'image/'+format
   const canvas=document.createElement('canvas')
@@ -190,8 +211,47 @@ async function render(item){
     if(!ctx)throw Error('内存不足，请缩小尺寸')
     if(type==='image/jpeg'||mode==='pad'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
     ctx.imageSmoothingQuality='high'
-    ctx.drawImage(img,x,y,dw,dh)
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,type,+$('quality').value/100))
+    ctx.save()
+    ctx.translate(x+dw/2,y+dh/2)
+    if(angle==='flip')ctx.scale(-1,1)
+    else ctx.rotate(+angle*Math.PI/180)
+    const a=swap?dh:dw,b=swap?dw:dh
+    ctx.drawImage(img,-a/2,-b/2,a,b)
+    ctx.restore()
+    const text=$('mark').value.trim()
+    if(text){
+      const s=Math.max(1,Math.min(w,h)/22)
+      ctx.font='bold '+s+'px sans-serif'
+      ctx.fillStyle='white'
+      ctx.strokeStyle='#111827'
+      ctx.lineWidth=s/14
+      const draw=(u,v,max)=>{ctx.strokeText(text,u,v,max);ctx.fillText(text,u,v,max)}
+      if($('position').value==='corner'){
+        ctx.textAlign='right'
+        draw(w-s,h-s,w*.85)
+      }else{
+        ctx.globalAlpha=.46
+        ctx.textAlign='center'
+        for(let u=w/6;u<w;u+=w/3)for(let v=h/8;v<h;v+=h/4){
+          ctx.save();ctx.translate(u,v);ctx.rotate(-.36);draw(0,s*.32,w*.29);ctx.restore()
+        }
+      }
+    }
+    const encode=q=>new Promise(resolve=>canvas.toBlob(resolve,type,q))
+    const kb=+$('limit').value
+    if(!$('limit').validity.valid)throw Error('大小上限请输入 1–30000 的整数')
+    let blob=await encode(kb ? .98 : +$('quality').value/100)
+    if(kb&&blob?.size>kb*1024){
+      let low=.04,high=.98
+      blob=await encode(low)
+      if(!blob||blob.size>kb*1024)throw Error('超过上限，请减小图片尺寸或提高 KB 上限')
+      for(let j=0;j<7;j++){
+        if(!active())throw Error('已到期')
+        const mid=(low+high)/2, candidate=await encode(mid)
+        if(candidate&&candidate.size<=kb*1024){blob=candidate;low=mid}
+        else high=mid
+      }
+    }
     if(!blob||blob.type!==type)throw Error('浏览器不支持此格式，请换用 JPG 或 PNG')
     return {blob,w,h}
   } finally{canvas.width=canvas.height=0;img.removeAttribute('src')}
